@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f7f3ea"/>
+  <text x="200" y="150" fill="#77716a" font-family="DM Sans, Arial, sans-serif" font-size="16" text-anchor="middle">
+    <tspan x="200" dy="1.2em">Project 3</tspan>
+    <tspan x="200" dy="1.2em">Hostel Allocation</tspan>
+  </text>
+  <text x="200" y="220" fill="#77716a" font-family="DM Sans, Arial, sans-serif" font-size="12" text-anchor="middle">
+    Python · Flask · SQLite
+  </text>
+</svg>

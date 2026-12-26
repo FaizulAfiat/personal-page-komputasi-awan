@@ -1,0 +1,11 @@
+# Kredensial dan identitas lokal
+identity.php
+config/db.php
+
+# Backend bersama (repo terpisah)
+app/
+
+# Log dan file sistem
+*.log
+.DS_Store
+Thumbs.db
