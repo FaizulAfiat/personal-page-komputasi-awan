@@ -75,6 +75,4 @@ cookie tersebut.
 
 ## Catatan
 
-Sesi PHP (`$_SESSION`) masih tersimpan per VM. Jika ingin login Mode Pemilik
-dan token CSRF stabil saat berpindah VM, langkah berikutnya adalah memindahkan
-session handler ke database PostgreSQL bersama.
+Sesi PHP (`$_SESSION`) kini disimpan di tabel PostgreSQL bersama `php_sessions` melalui `app/lib/session.php`, sehingga token CSRF, daftar upvote, dan Mode Pemilik tetap stabil saat request berpindah VM. Jalankan ulang `app/sql/schema.sql` sebagai admin database agar tabel tersebut dibuat.
