@@ -73,6 +73,36 @@ ulang node hanya pada navigasi/refresh halaman profil, `Sec-Fetch-Site` dan
 cookie `lb_node` dipakai; sub-request (CSS, JS, gambar, POST form) mengikuti
 cookie tersebut.
 
+## Domain + SSL (frankcloud.web.id)
+
+1. Arahkan DNS A record `frankcloud.web.id` ke IP publik VM ketua (`34.101.103.138`), lalu cek `dig +short frankcloud.web.id`.
+2. Buka firewall GCP `tcp:443` dari `0.0.0.0/0` (port 80 sudah).
+3. Pastikan config HTTP sementara (`nginx-lb.conf`) sudah punya blok `location ^~ /.well-known/acme-challenge/` dan folder webroot:
+   ```bash
+   sudo mkdir -p /var/www/certbot
+   sudo cp /var/www/html/personal/deploy/load-balancer/nginx-lb.conf /etc/nginx/sites-available/personal-lb
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+4. Terbitkan sertifikat:
+   ```bash
+   sudo apt update && sudo apt install -y certbot
+   sudo certbot certonly --webroot -w /var/www/certbot \
+     -d frankcloud.web.id --email faizulafwork@gmail.com \
+     --agree-tos --no-eff-email --deploy-hook "systemctl reload nginx"
+   ```
+5. Ganti dengan config HTTPS:
+   ```bash
+   sudo cp /var/www/html/personal/deploy/load-balancer/nginx-lb-ssl.conf /etc/nginx/sites-available/personal-lb
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+6. Uji:
+   ```bash
+   curl -I http://frankcloud.web.id/          # 301 -> https://
+   curl -I https://frankcloud.web.id/         # 302 -> /personal/
+   curl -I https://frankcloud.web.id/personal/ # 200 dari salah satu backend
+   sudo certbot renew --dry-run               # pastikan auto-renew berjalan
+   ```
+
 ## Catatan
 
 Sesi PHP (`$_SESSION`) kini disimpan di tabel PostgreSQL bersama `php_sessions` melalui `app/lib/session.php`, sehingga token CSRF, daftar upvote, dan Mode Pemilik tetap stabil saat request berpindah VM. Jalankan ulang `app/sql/schema.sql` sebagai admin database agar tabel tersebut dibuat.
